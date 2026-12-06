@@ -1,30 +1,25 @@
 package pt.uma.tpsi.ad.entities;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import pt.uma.tpsi.ad.game.Animator;
 
-/** TODO: design and implement a collectible crystal. */
-public class Crystal {
-    private Animator animator;
-    private SpriteBatch batch;
-    int x,y;
+/** A collectible crystal. */
+public class Crystal extends AnimatedSprite {
+
     public Crystal(SpriteBatch batch) {
-        this.batch=batch;
-        this.x=100;
-        this.y=200;
+        this(batch, 150, 150);
     }
 
+    public Crystal(SpriteBatch batch, float x, float y) {
+        super(batch, x, y);
+    }
+
+    @Override
     public void create() {
-        // TODO: initialize the crystal.
-        animator=new Animator(batch,"crystal.png",4,1);
-        animator.create();
+        createAnimator("crystal.png");
     }
 
+    @Override
     public void update(float delta) {
-        // TODO: update the crystal.
-    }
-
-    public void render() {
-        animator.render(x, y);
+        updateFalling(delta);
     }
 }

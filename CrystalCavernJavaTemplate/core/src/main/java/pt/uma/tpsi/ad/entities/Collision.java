@@ -1,4 +1,6 @@
 package pt.uma.tpsi.ad.entities;
 
-public class Collision {
+public interface Collision {
+
+    boolean collided(Player player);
 }

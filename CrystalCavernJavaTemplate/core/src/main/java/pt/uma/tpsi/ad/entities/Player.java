@@ -1,37 +1,37 @@
+
 package pt.uma.tpsi.ad.entities;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import pt.uma.tpsi.ad.game.Animator;
 
-public class Player {
-
-    private Animator animator;
-    private SpriteBatch batch;
-
-    private int x,y;
+public class Player extends AnimatedSprite {
 
     public Player(SpriteBatch batch) {
-        this.batch=batch;
-        this.x=100;
-        this.y=10;
+        super(batch, 100, 10);
+        falling = false;
     }
 
+    @Override
     public void create() {
-        animator=new Animator(batch,"player.png",4,1);
-        animator.create();
+        createAnimator("player.png");
     }
 
+    @Override
     public void update(float delta) {
-
+        handleInput(delta);
     }
 
-    public void render() {
-        if(Gdx.input.isKeyPressed(Input.Keys.RIGHT))
-            x+=5;
-        if(Gdx.input.isKeyPressed(Input.Keys.LEFT))
-            x-=5;
-        animator.render(x, y);
+    public void handleInput(float delta) {
+        float speed = 300f;
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+            x = Math.min(x + speed * delta, Gdx.graphics.getWidth() - animator.getWidth());
+        }
+
+        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+            x = Math.max(x - speed * delta, 0);
+        }
+
+        updateBoundingBox();
     }
 }
