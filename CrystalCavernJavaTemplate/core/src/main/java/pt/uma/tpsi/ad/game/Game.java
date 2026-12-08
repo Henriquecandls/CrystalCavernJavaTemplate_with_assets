@@ -6,13 +6,15 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import pt.uma.tpsi.ad.entities.*;
 
-
 public class Game extends ApplicationAdapter {
     private SpriteBatch batch;
     private BackgroundManagement backgroundManagement;
     private BitmapFont font;
+    private HUD hud;
     private Player player;
     private ItemManager itemManager;
+    private boolean gameOver;
+    private boolean victory;
 
     @Override
     public void create() {
@@ -21,6 +23,7 @@ public class Game extends ApplicationAdapter {
         backgroundManagement = new BackgroundManagement(batch);
         font = new BitmapFont(Gdx.files.internal("gamefont.fnt"),
             Gdx.files.internal("gamefont.png"), false);
+        hud = new HUD(font);
         player = new Player(batch);
         player.create();
         itemManager = new ItemManager(batch);
@@ -31,14 +34,43 @@ public class Game extends ApplicationAdapter {
     @Override
     public void render() {
         float delta = Gdx.graphics.getDeltaTime();
-        player.update(delta);
-        itemManager.update(delta);
+        if (gameOver && Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.R)) {
+            startNewRound();
+        }
+
+        if (!gameOver) {
+            player.update(delta);
+            if (player.consumeToolRequest()) {
+                itemManager.launchTool();
+            }
+            itemManager.update(delta);
+            if (itemManager.getCrystalsCollected() >= 10 || itemManager.getLives() <= 0) {
+                victory = itemManager.getCrystalsCollected() >= 10;
+                gameOver = true;
+                itemManager.setActive(false);
+            }
+        }
+
         batch.begin();
         backgroundManagement.render(batch);
-        font.draw(batch, "Crystal Cavern", 20, 700);
         player.render();
         itemManager.render();
+        hud.render(batch, itemManager.getLives(), itemManager.getScore(),
+            itemManager.getCrystalsCollected());
+        if (gameOver) {
+            String message = victory ? "VITORIA! Carrega R para nova ronda"
+                : "DERROTA! Carrega R para nova ronda";
+            font.draw(batch, message, Gdx.graphics.getWidth() / 2f - 180,
+                Gdx.graphics.getHeight() / 2f);
+        }
         batch.end();
+    }
+
+    private void startNewRound() {
+        itemManager.reset();
+        player.reset();
+        gameOver = false;
+        victory = false;
     }
 
     @Override

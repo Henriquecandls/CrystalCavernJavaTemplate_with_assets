@@ -3,14 +3,18 @@ package pt.uma.tpsi.ad.entities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /** A collectible crystal. */
-public class Crystal extends AnimatedSprite {
+public class Crystal extends FallingItem {
 
     public Crystal(SpriteBatch batch) {
-        this(batch, 150, 150);
+        this(batch, 150, 150, 180f);
     }
 
     public Crystal(SpriteBatch batch, float x, float y) {
-        super(batch, x, y);
+        this(batch, x, y, 180f);
+    }
+
+    public Crystal(SpriteBatch batch, float x, float y, float fallingSpeed) {
+        super(batch, x, y, fallingSpeed);
     }
 
     @Override
@@ -19,7 +23,7 @@ public class Crystal extends AnimatedSprite {
     }
 
     @Override
-    public void update(float delta) {
-        updateFalling(delta);
+    public int getPoints() {
+        return 10;
     }
 }

@@ -2,16 +2,18 @@ package pt.uma.tpsi.ad.entities;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-/** TODO: design and implement a falling rock. */
-
-public class Rock extends AnimatedSprite {
+public class Rock extends FallingItem {
 
     public Rock(SpriteBatch batch) {
-        this(batch, 250, 350);
+        this(batch, 250, 350, 220f);
     }
 
     public Rock(SpriteBatch batch, float x, float y) {
-        super(batch, x, y);
+        this(batch, x, y, 220f);
+    }
+
+    public Rock(SpriteBatch batch, float x, float y, float fallingSpeed) {
+        super(batch, x, y, fallingSpeed);
     }
 
     @Override
@@ -19,8 +21,4 @@ public class Rock extends AnimatedSprite {
         createAnimator("rock.png");
     }
 
-    @Override
-    public void update(float delta) {
-        updateFalling(delta);
-    }
 }

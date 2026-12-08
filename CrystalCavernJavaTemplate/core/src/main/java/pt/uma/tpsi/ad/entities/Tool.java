@@ -1,16 +1,28 @@
 package pt.uma.tpsi.ad.entities;
 
-/** TODO: design and implement the projectile. */
-public class Tool {
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+public class Tool extends AnimatedSprite {
+
+    private static final float TOOL_SPEED = 550f;
+
+    public Tool(SpriteBatch batch, float x, float y) {
+        super(batch, x, y);
+        scale = 0.2f;
+    }
+
+    @Override
     public void create() {
-        // TODO: initialize the projectile.
+        createAnimator("tool.png");
     }
 
+    @Override
     public void update(float delta) {
-        // TODO: move the projectile.
+        y += TOOL_SPEED * delta;
+        updateBoundingBox();
     }
 
-    public void render() {
-        // TODO: draw the projectile.
+    public boolean isOutsideScreen(float screenHeight) {
+        return y > screenHeight;
     }
 }

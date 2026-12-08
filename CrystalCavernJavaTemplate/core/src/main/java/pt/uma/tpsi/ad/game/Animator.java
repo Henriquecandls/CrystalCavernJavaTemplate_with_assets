@@ -59,10 +59,14 @@ public class Animator {
 
 
     public void render(float posX, float posY) {
+        render(posX, posY, width, height);
+    }
+
+    public void render(float posX, float posY, float renderWidth, float renderHeight) {
         stateTime += Gdx.graphics.getDeltaTime(); // Accumulate elapsed animation time
         // Get current frame of animation for the current stateTime
         TextureRegion currentFrame = walkAnimation.getKeyFrame(stateTime, true);
-        spriteBatch.draw(currentFrame, posX, posY); // Draw current frame at (50, 50)
+        spriteBatch.draw(currentFrame, posX, posY, renderWidth, renderHeight);
     }
 
 
