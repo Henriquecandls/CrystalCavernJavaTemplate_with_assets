@@ -12,6 +12,7 @@ public class Game extends ApplicationAdapter {
     private BitmapFont font;
     private HUD hud;
     private Player player;
+    private Tool heldTool;
     private ItemManager itemManager;
     private boolean gameOver;
     private boolean victory;
@@ -26,6 +27,8 @@ public class Game extends ApplicationAdapter {
         hud = new HUD(font);
         player = new Player(batch);
         player.create();
+        heldTool = new Tool(batch, 0, 0);
+        heldTool.create();
         itemManager = new ItemManager(batch);
         itemManager.setPlayer(player);
         itemManager.create();
@@ -54,6 +57,10 @@ public class Game extends ApplicationAdapter {
         batch.begin();
         backgroundManagement.render(batch);
         player.render();
+        heldTool.setPosition(
+            player.getBoundingBox().x + player.getBoundingBox().width * 0.6f,
+            player.getBoundingBox().y + player.getBoundingBox().height * 0.25f);
+        heldTool.render();
         itemManager.render();
         hud.render(batch, itemManager.getLives(), itemManager.getScore(),
             itemManager.getCrystalsCollected());
@@ -76,6 +83,7 @@ public class Game extends ApplicationAdapter {
     @Override
     public void dispose() {
         itemManager.dispose();
+        heldTool.dispose();
         player.dispose();
         backgroundManagement.dispose();
         font.dispose();
