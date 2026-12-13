@@ -14,10 +14,10 @@ import java.util.TimerTask;
 /** Manages and creates game items. */
 public class ItemManager {
 
-    private final SpriteBatch batch;
-    private final List<FallingItem> items;
-    private final List<Tool> tools;
-    private final Random random = new Random();
+    private SpriteBatch batch;
+    private List<FallingItem> items;
+    private List<Tool> tools;
+    private Random random = new Random();
     private Player player;
     private Timer spawnTimer;
     private volatile boolean disposed;

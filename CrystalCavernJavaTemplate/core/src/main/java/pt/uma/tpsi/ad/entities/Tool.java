@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Tool extends AnimatedSprite {
 
-    private static final float TOOL_SPEED = 550f;
+    private static  float TOOL_SPEED = 550f;
 
     public Tool(SpriteBatch batch, float x, float y) {
         super(batch, x, y);

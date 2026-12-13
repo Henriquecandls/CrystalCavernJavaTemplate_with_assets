@@ -5,8 +5,8 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class BackgroundManagement {
-    private final Texture background;
-    private final Sprite sprite;
+    private  Texture background;
+    private  Sprite sprite;
 
     public BackgroundManagement(SpriteBatch batch) {
         background = new Texture("bg.png");

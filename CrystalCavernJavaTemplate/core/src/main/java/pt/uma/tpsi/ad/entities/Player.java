@@ -7,9 +7,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Player extends AnimatedSprite {
 
-    private static final float GROUND_Y = 10f;
-    private static final float JUMP_SPEED = 650f;
-    private static final float GRAVITY = 1800f;
+    private static  float GROUND_Y = 10f;
+    private static  float JUMP_SPEED = 650f;
+    private static  float GRAVITY = 1800f;
     private float verticalSpeed;
     private boolean toolRequested;
 

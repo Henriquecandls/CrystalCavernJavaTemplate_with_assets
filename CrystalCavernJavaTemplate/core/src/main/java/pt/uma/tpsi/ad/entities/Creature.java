@@ -6,19 +6,23 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class Creature extends FallingItem {
 
     public Creature(SpriteBatch batch) {
+
         this(batch, 100, 200, 200f);
     }
 
     public Creature(SpriteBatch batch, float x, float y) {
+
         this(batch, x, y, 200f);
     }
 
     public Creature(SpriteBatch batch, float x, float y, float fallingSpeed) {
+
         super(batch, x, y, fallingSpeed);
     }
 
     @Override
     public void create() {
+
         createAnimator("creature.png");
     }
 

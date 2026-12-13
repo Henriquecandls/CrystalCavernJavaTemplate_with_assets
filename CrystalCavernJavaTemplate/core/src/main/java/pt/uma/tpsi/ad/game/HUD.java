@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class HUD {
 
-    private final BitmapFont font;
+    private BitmapFont font;
 
     public HUD(BitmapFont font) {
         this.font = font;

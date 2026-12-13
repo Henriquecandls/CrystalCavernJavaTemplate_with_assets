@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class Crystal extends FallingItem {
 
     public Crystal(SpriteBatch batch) {
+
         this(batch, 150, 150, 180f);
     }
 
