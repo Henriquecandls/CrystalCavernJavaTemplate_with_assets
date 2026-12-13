@@ -3,11 +3,11 @@ package pt.uma.tpsi.ad.entities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /**
- * Representa um cristal que cai e pode ser recolhido pelo jogador.
+ *
  */
 public class Crystal extends FallingItem {
 
-
+//xyvel
     public Crystal(SpriteBatch batch) {
 
         this(batch, 150, 150, 180f);

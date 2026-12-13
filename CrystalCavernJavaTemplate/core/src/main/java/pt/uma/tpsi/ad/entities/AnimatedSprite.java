@@ -4,9 +4,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import pt.uma.tpsi.ad.game.Animator;
 
-/**
- *  posição, animação, tamanho e colisao
- */
+
+    //posição, animação, tamanho e colisao
+
 public abstract class AnimatedSprite implements Collision {
 
 
@@ -61,7 +61,7 @@ public abstract class AnimatedSprite implements Collision {
         return boundingBox;
     }
 
-
+//existe
     @Override
     public boolean collided(Player player) {
         return player != null && collidedWith(player);
@@ -82,14 +82,14 @@ public abstract class AnimatedSprite implements Collision {
         //creature
     }
 
-//estado 
+//estado
     public void setCollision(boolean collision) {
         this.collided = collision;
     }
 
 
     public boolean hasCollision() {
-        return collided;//atual 
+        return collided;//atual
     }
 
 
@@ -106,7 +106,7 @@ public abstract class AnimatedSprite implements Collision {
         updateBoundingBox();
     }
 
-//todos 
+//todos
     public int getPoints() {
         return 0;
     }

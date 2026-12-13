@@ -12,8 +12,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 /**
- * Gere os itens que caem, as ferramentas lançadas, as colisões e o estado
- * geral da ronda: pontuação, cristais recolhidos e vidas.
+ *  .
  */
 public class ItemManager {
 
@@ -57,11 +56,11 @@ public class ItemManager {
                     }
                 });
             }
-        }, 2000L, 2000L);
+        }, 2000L, 2000L); //2
     }
 
     /**
-     * Atualiza itens, ferramentas e colisões durante a ronda.
+     * up itens, ferramentas e colisões
      */
     public void update(float delta) {
         if (!active) {
@@ -69,13 +68,19 @@ public class ItemManager {
         }
 
         Iterator<FallingItem> iterator = items.iterator();
+        //list
         while (iterator.hasNext()) {
+
             FallingItem item = iterator.next();
             item.update(delta);
+
             if (item.getBoundingBox().y + item.getBoundingBox().height < 0) {
+
                 item.dispose();
                 iterator.remove();
+
             } else if (player != null && item.collidedWith(player)) {
+
                 if (item instanceof Crystal) {
                     crystalsCollected++;
                     score += item.getPoints();
@@ -87,7 +92,7 @@ public class ItemManager {
                 iterator.remove();
             }
         }
-
+ //list tool
         Iterator<Tool> toolIterator = tools.iterator();
         while (toolIterator.hasNext()) {
             Tool tool = toolIterator.next();
@@ -115,8 +120,7 @@ public class ItemManager {
     }
 
     /**
-     * Cria um cristal, uma criatura ou uma pedra em posição e velocidade
-     * aleatórias.
+     * random
      */
     private FallingItem createRandomItem() {
         int maxX = Math.max(1, Gdx.graphics.getWidth() - 116);
@@ -134,9 +138,7 @@ public class ItemManager {
         }
     }
 
-    /**
-     * Lança uma ferramenta a partir do centro superior do jogador.
-     */
+
     public void launchTool() {
         if (active && player != null) {
             Tool tool = new Tool(batch,
