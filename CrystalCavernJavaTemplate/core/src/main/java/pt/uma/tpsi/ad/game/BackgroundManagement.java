@@ -4,9 +4,13 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+
+
 public class BackgroundManagement {
+
     private  Texture background;
     private  Sprite sprite;
+
 
     public BackgroundManagement(SpriteBatch batch) {
         background = new Texture("bg.png");
@@ -15,9 +19,11 @@ public class BackgroundManagement {
         sprite.setSize(1280, 720);
     }
 
+
     public void render(SpriteBatch batch) {
         sprite.draw(batch);
     }
+
 
     public void dispose() {
         background.dispose();

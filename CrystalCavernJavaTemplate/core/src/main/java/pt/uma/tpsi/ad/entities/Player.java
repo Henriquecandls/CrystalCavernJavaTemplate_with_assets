@@ -5,16 +5,19 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+/**
+ * Representa o jogador controlado pelo utilizador.
+ */
 public class Player extends AnimatedSprite {
 
-    private static  float GROUND_Y = 10f;
-    private static  float JUMP_SPEED = 650f;
-    private static  float GRAVITY = 1800f;
-    private float verticalSpeed;
+    private static float groundPositionY = 10f;//y
+    private static float initialJumpUpVelocity = 650f;
+    private static float gravityAcceleration = 1800f;
+    private float currentUpVelocity;
     private boolean toolRequested;
 
     public Player(SpriteBatch batch) {
-        super(batch, 100, GROUND_Y);
+        super(batch, 100, groundPositionY);
     }
 
     @Override
@@ -22,34 +25,43 @@ public class Player extends AnimatedSprite {
         createAnimator("player.png");
     }
 
+
     @Override
     public void update(float delta) {
         handleInput(delta);
-        if (y > GROUND_Y || verticalSpeed > 0) {
-            y += verticalSpeed * delta;
-            verticalSpeed -= GRAVITY * delta;
-            if (y <= GROUND_Y) {
-                y = GROUND_Y;
-                verticalSpeed = 0;
+
+        if (y > groundPositionY || currentUpVelocity > 0) {
+
+            y += currentUpVelocity * delta;
+
+            currentUpVelocity -= gravityAcceleration * delta;
+
+            if (y <= groundPositionY) {
+                y = groundPositionY;
+                currentUpVelocity = 0;
             }
         }
         updateBoundingBox();
     }
 
+    //setFlip
+
     public void handleInput(float delta) {
-        float speed = 300f;
+        float movementSpeedRightOrLeft = 300f;
+
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            x = Math.min(x + speed * delta,
+            animator.setFlip(false);
+            x = Math.min(x + movementSpeedRightOrLeft * delta,
                 Math.max(0, Gdx.graphics.getWidth() - animator.getWidth() * scale));
         }
-
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            x = Math.max(x - speed * delta, 0);
+            animator.setFlip(true);
+            x = Math.max(x - movementSpeedRightOrLeft * delta, 0);
         }
 
         if ((Gdx.input.isKeyJustPressed(Input.Keys.UP)
-            || Gdx.input.isKeyJustPressed(Input.Keys.W)) && y <= GROUND_Y) {
-            verticalSpeed = JUMP_SPEED;
+            || Gdx.input.isKeyJustPressed(Input.Keys.W)) && y <= groundPositionY) {
+            currentUpVelocity = initialJumpUpVelocity;
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
@@ -57,18 +69,21 @@ public class Player extends AnimatedSprite {
         }
     }
 
-    public boolean consumeToolRequest() {
+
+    public boolean launchToolRequested() {
         boolean requested = toolRequested;
         toolRequested = false;
         return requested;
     }
 
+
     public void reset() {
         x = 100;
-        y = GROUND_Y;
-        verticalSpeed = 0;
+        y = groundPositionY;
+        currentUpVelocity = 0;
         toolRequested = false;
         collided = false;
+        animator.setFlip(false);
         updateBoundingBox();
     }
 }

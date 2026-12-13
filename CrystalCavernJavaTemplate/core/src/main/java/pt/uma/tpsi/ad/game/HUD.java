@@ -3,6 +3,9 @@ package pt.uma.tpsi.ad.game;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+/**
+ * .
+ */
 public class HUD {
 
     private BitmapFont font;
@@ -10,6 +13,7 @@ public class HUD {
     public HUD(BitmapFont font) {
         this.font = font;
     }
+
 
     public void render(SpriteBatch batch, int lives, int score, int crystalsCollected) {
         font.draw(batch, "Vida: " + lives, 24, 690);

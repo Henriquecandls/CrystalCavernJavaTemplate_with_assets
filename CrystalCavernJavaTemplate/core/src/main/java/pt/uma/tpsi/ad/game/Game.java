@@ -6,7 +6,9 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import pt.uma.tpsi.ad.entities.*;
 
+
 public class Game extends ApplicationAdapter {
+
     private SpriteBatch batch;
     private BackgroundManagement backgroundManagement;
     private BitmapFont font;
@@ -16,6 +18,7 @@ public class Game extends ApplicationAdapter {
     private ItemManager itemManager;
     private boolean gameOver;
     private boolean victory;
+
 
     @Override
     public void create() {
@@ -34,6 +37,9 @@ public class Game extends ApplicationAdapter {
         itemManager.create();
     }
 
+    /**
+     *  render o fundo, jogador, ferramentas, itens e HUD.
+     */
     @Override
     public void render() {
         float delta = Gdx.graphics.getDeltaTime();
@@ -43,7 +49,7 @@ public class Game extends ApplicationAdapter {
 
         if (!gameOver) {
             player.update(delta);
-            if (player.consumeToolRequest()) {
+            if (player.launchToolRequested()) {
                 itemManager.launchTool();
             }
             itemManager.update(delta);
@@ -73,6 +79,9 @@ public class Game extends ApplicationAdapter {
         batch.end();
     }
 
+    /**
+     * Recomeça a ronda, limpando itens e restaurando o estado inicial.
+     */
     private void startNewRound() {
         itemManager.reset();
         player.reset();
@@ -80,6 +89,9 @@ public class Game extends ApplicationAdapter {
         victory = false;
     }
 
+    /**
+     * Liberta todos os recursos gráficos e os objetos criados pelo jogo.
+     */
     @Override
     public void dispose() {
         itemManager.dispose();

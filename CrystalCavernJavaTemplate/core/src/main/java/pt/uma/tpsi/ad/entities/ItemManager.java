@@ -11,8 +11,12 @@ import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
 
-/** Manages and creates game items. */
+/**
+ * Gere os itens que caem, as ferramentas lançadas, as colisões e o estado
+ * geral da ronda: pontuação, cristais recolhidos e vidas.
+ */
 public class ItemManager {
+
 
     private SpriteBatch batch;
     private List<FallingItem> items;
@@ -26,12 +30,15 @@ public class ItemManager {
     private int crystalsCollected;
     private int lives = 3;
 
+     //start
+
     public ItemManager(SpriteBatch batch) {
         this.batch = batch;
         this.items = new ArrayList<>();
         this.tools = new ArrayList<>();
     }
 
+    //temporizadorrandomitem
     public void create() {
         disposed = false;
         spawnTimer = new Timer("crystal-cavern-item-spawner", true);
@@ -53,6 +60,9 @@ public class ItemManager {
         }, 2000L, 2000L);
     }
 
+    /**
+     * Atualiza itens, ferramentas e colisões durante a ronda.
+     */
     public void update(float delta) {
         if (!active) {
             return;
@@ -104,6 +114,10 @@ public class ItemManager {
         }
     }
 
+    /**
+     * Cria um cristal, uma criatura ou uma pedra em posição e velocidade
+     * aleatórias.
+     */
     private FallingItem createRandomItem() {
         int maxX = Math.max(1, Gdx.graphics.getWidth() - 116);
         float x = random.nextInt(maxX);
@@ -120,6 +134,9 @@ public class ItemManager {
         }
     }
 
+    /**
+     * Lança uma ferramenta a partir do centro superior do jogador.
+     */
     public void launchTool() {
         if (active && player != null) {
             Tool tool = new Tool(batch,
@@ -130,14 +147,23 @@ public class ItemManager {
         }
     }
 
+    /**
+     * Define o jogador usado para detetar colisões.
+     */
     public void setPlayer(Player player) {
         this.player = player;
     }
 
+    /**
+     * Ativa ou pausa a atualização dos itens e ferramentas.
+     */
     public void setActive(boolean active) {
         this.active = active;
     }
 
+    /**
+     * Remove todos os elementos e repõe os valores da ronda inicial.
+     */
     public void reset() {
         clearItems();
         score = 0;
@@ -146,18 +172,30 @@ public class ItemManager {
         active = true;
     }
 
+    /**
+     * Devolve a pontuação atual.
+     */
     public int getScore() {
         return score;
     }
 
+    /**
+     * Devolve a quantidade de cristais recolhidos.
+     */
     public int getCrystalsCollected() {
         return crystalsCollected;
     }
 
+    /**
+     * Devolve o número de vidas restantes.
+     */
     public int getLives() {
         return lives;
     }
 
+    /**
+     * Desenha todos os itens e ferramentas existentes.
+     */
     public void render() {
         for (FallingItem item : items) {
             item.render();
@@ -167,6 +205,9 @@ public class ItemManager {
         }
     }
 
+    /**
+     * Termina o temporizador e liberta todos os recursos das entidades.
+     */
     public void dispose() {
         disposed = true;
         if (spawnTimer != null) {
@@ -175,6 +216,9 @@ public class ItemManager {
         clearItems();
     }
 
+    /**
+     * Remove e liberta todos os itens e ferramentas das listas.
+     */
     private void clearItems() {
         for (AnimatedSprite item : items) {
             item.dispose();
