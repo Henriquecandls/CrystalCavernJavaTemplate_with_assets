@@ -15,7 +15,7 @@ public class Player extends AnimatedSprite {
     private static float gravityAcceleration = 1800f;
     private float currentUpVelocity;
     private boolean toolRequested;
-
+//xy
     public Player(SpriteBatch batch) {
         super(batch, 100, groundPositionY);
     }
