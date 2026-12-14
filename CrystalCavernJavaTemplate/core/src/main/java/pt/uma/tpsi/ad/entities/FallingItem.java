@@ -3,7 +3,7 @@ package pt.uma.tpsi.ad.entities;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /**
- *
+ *speed
  */
 public abstract class FallingItem extends AnimatedSprite {
 

@@ -29,8 +29,8 @@ public abstract class AnimatedSprite implements Collision {
      //p
     public abstract void create();
 
-    // x y
 
+    //p
     public abstract void update(float delta);
 
 
@@ -67,7 +67,7 @@ public abstract class AnimatedSprite implements Collision {
         return player != null && collidedWith(player);
     }
 
-
+//existe
     public boolean collidedWith(AnimatedSprite other) {
         if (other == null) {
             return false;

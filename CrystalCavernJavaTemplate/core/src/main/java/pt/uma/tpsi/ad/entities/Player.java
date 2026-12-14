@@ -6,7 +6,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /**
- * Representa o jogador controlado pelo utilizador.
+ *
  */
 public class Player extends AnimatedSprite {
 
@@ -34,7 +34,7 @@ public class Player extends AnimatedSprite {
 
             y += currentUpVelocity * delta;
 
-            currentUpVelocity -= gravityAcceleration * delta;
+            currentUpVelocity -= gravityAcceleration * delta; //
 
             if (y <= groundPositionY) {
                 y = groundPositionY;

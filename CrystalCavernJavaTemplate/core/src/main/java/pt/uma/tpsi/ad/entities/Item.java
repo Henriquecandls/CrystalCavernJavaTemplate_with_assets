@@ -7,7 +7,7 @@ import pt.uma.tpsi.ad.game.Animator;
 import java.util.Random;
 
 /**
- *
+ *nao usado fall
  */
 public abstract class Item implements Collision {
 

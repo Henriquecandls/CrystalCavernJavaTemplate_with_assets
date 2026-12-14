@@ -80,7 +80,7 @@ public class Game extends ApplicationAdapter {
     }
 
     /**
-     * Recomeça a ronda, limpando itens e restaurando o estado inicial.
+     * Recomeça,  estado inicial.
      */
     private void startNewRound() {
         itemManager.reset();
@@ -90,7 +90,7 @@ public class Game extends ApplicationAdapter {
     }
 
     /**
-     * Liberta todos os recursos gráficos e os objetos criados pelo jogo.
+     * lbr
      */
     @Override
     public void dispose() {

@@ -13,7 +13,7 @@ public class Animator {
 
     // sprites
     private int FRAME_COLS, FRAME_ROWS;
-    private Animation<TextureRegion> walkAnimation;//frame da anim regiao tx dif mv
+    private Animation<TextureRegion> walkAnimation;//frame da anim regiao tx dif frames
     private Texture walkSheet;//tds anim
     private SpriteBatch spriteBatch;
     private String path;
@@ -73,7 +73,7 @@ public class Animator {
     }
 
     /**
-     * Desenha o quadro atual no tamanho indicado.
+     *
      */
     public void render(float posX, float posY, float renderWidth, float renderHeight) {
 
